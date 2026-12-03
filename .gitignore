@@ -1,0 +1,10 @@
+.env
+*.pdf
+*.md
+
+**/__pycache__/
+**/*.pyc
+.venv/
+output/
+cache_*.json
+applied.json

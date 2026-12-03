@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; color: #222; line-height: 1.45; }
+  h1 { font-size: 17pt; margin: 0 0 3px 0; }
+  .rol { font-size: 11.5pt; color: #444; margin-bottom: 2px; }
+  .contacto { font-size: 9.5pt; color: #555; margin-bottom: 10px; }
+  h2 { font-size: 11.5pt; text-transform: uppercase; letter-spacing: 1px;
+       border-bottom: 1px solid #555; padding-bottom: 2px; margin: 14px 0 6px 0; }
+  ul { margin: 4px 0; padding-left: 18px; }
+  li { margin-bottom: 2px; }
+  .exp { margin-bottom: 10px; }
+  .exp .cargo { font-weight: bold; }
+  .exp .empresa { color: #444; }
+  .exp .periodo { color: #777; font-size: 9.5pt; }
+  .exp p { margin: 3px 0 0 0; }
+</style>
+</head>
+<body>
+  <h1>{{ cv.nombre }}</h1>
+  <div class="rol">{{ cv.rol }}</div>
+  <div class="contacto">
+    {{ cv.email }}{% if cv.telefono %} · {{ cv.telefono }}{% endif %}{% if cv.ciudad %} · {{ cv.ciudad }}{% endif %}
+  </div>
+
+  <h2>Perfil Profesional</h2>
+  <p>{{ cv.resumen }}</p>
+
+  <h2>Habilidades</h2>
+  <ul>
+    {% for s in cv.skills %}<li>{{ s }}</li>{% endfor %}
+  </ul>
+
+  {% if cv.conocimientos %}
+  <h2>Conocimientos</h2>
+  <ul>
+    {% for c in cv.conocimientos %}<li>{{ c }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  <h2>Experiencia</h2>
+  {% for e in cv.experiencia %}
+  <div class="exp">
+    <span class="cargo">{{ e.cargo }}</span> — <span class="empresa">{{ e.empresa }}</span>
+    <span class="periodo">({{ e.periodo }})</span>
+    <p>{{ e.descripcion }}</p>
+  </div>
+  {% endfor %}
+
+  <h2>Educación</h2>
+  <ul>
+    {% for ed in cv.educacion %}<li>{{ ed }}</li>{% endfor %}
+  </ul>
+</body>
+</html>

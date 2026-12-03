@@ -1,0 +1,9 @@
+pypdf
+groq
+apify-client
+pydantic
+pydantic-settings
+typer
+rich
+jinja2
+weasyprint
