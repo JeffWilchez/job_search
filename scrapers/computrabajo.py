@@ -27,7 +27,7 @@ class CompuTrabajoScraper(BaseScraper):
                 "sortBy": "newest",
                 "postedWithinDays": 1,
                 "includeJobDetails": True,
-                "maxResults": settings.max_ofertas_diarias,
+                "maxResults": settings.max_daily_offers,
                 "maxConcurrency": 3,
             }
             print(f"Buscando {queries} en CompuTrabajo {settings.pais.upper()} (últimas 24-48h)...")
